@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Useful Literature / Papers</title>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --text: #ecf1ff;
+      --muted: #b7c2e6;
+      --accent: #7aa2ff;
+      --accent-2: #9fe3d8;
+      --shadow: 0 18px 45px rgba(0,0,0,0.25);
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #09101d 0%, #0b1020 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 16, 29, 0.86);
+      border-bottom: 1px solid rgba(122,162,255,0.15);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(122,162,255,0.1);
+      border: 1px solid rgba(122,162,255,0.24);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 56px 0 24px;
+    }
+
+    .hero-card,
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(122,162,255,0.18);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    section {
+      padding: 24px 0;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .reference-list {
+      padding-left: 22px;
+      margin: 0;
+    }
+
+    .reference-list li {
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(122,162,255,0.1);
+      border: 1px solid rgba(122,162,255,0.18);
+      color: #d9e4ff;
+      font-size: 0.85rem;
+      margin-left: 6px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(122,162,255,0.12);
+      color: var(--muted);
+      padding: 28px 0 40px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 800px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">Useful Literature / Papers</div>
+
+    <nav class="nav-links">
+      <a href="#mt">Metamorphic Testing</a>
+      <a href="#vp">Virtual Production</a>
+      <a href="#unity">Unity</a>
+      <a class="btn" href="GeZhangOER.html">Back to Home</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <h1>Useful Literature / Papers</h1>
+        <p class="muted">
+          This page collects useful academic papers, books, technical documents, and online resources
+          related to Metamorphic Testing, Virtual Production, and Unity-based experimental implementation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metamorphic Testing -->
+  <section id="mt">
+    <div class="container">
+      <h2 class="section-title">Metamorphic Testing</h2>
+
+      <div class="card">
+        <ol class="reference-list">
+
+          <li>S. Segura, G. Fraser, A. B. Sánchez, and A. Ruiz-Cortés, “A Survey on Metamorphic Testing,” <em>IEEE Transactions on Software Engineering</em>, vol. 42, 2016. <a href="https://doi.org/10.1109/TSE.2016.2532875" target="_blank">DOI</a></li>
+
+          <li>C.-A. Sun, J. Xing, X. Li, X. Zhang, and A. Fu, “Metamorphic Testing of Image Processing Applications: A General Framework and Optimization Strategies,” <em>Proceedings of the 9th ACM International Workshop on Metamorphic Testing</em>, 2024. <a href="https://api.semanticscholar.org/CorpusID:272676827" target="_blank">Link</a></li>
+
+          <li>E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, “The Oracle Problem in Software Testing: A Survey,” <em>IEEE Transactions on Software Engineering</em>, vol. 41, no. 5, pp. 507–525, 2015. <a href="https://doi.org/10.1109/TSE.2014.2372785" target="_blank">DOI</a></li>
+
+          <li>C.-A. Sun, H. Dai, H. Liu, and T. Y. Chen, “Feedback-Directed Metamorphic Testing,” <em>ACM Transactions on Software Engineering and Methodology</em>, vol. 32, no. 1, Article 20, pp. 1–34, 2022. <a href="https://doi.org/10.1145/3533314" target="_blank">DOI</a></li>
+
+          <li>S. Segura, Z. Q. Zhou, D. Towey, and T. Y. Chen, “Metamorphic Testing: Testing the Untestable,” <em>IEEE Software</em>, vol. 37, no. 3, pp. 46–53, 2020. <a href="https://doi.org/10.1109/MS.2018.2875968" target="_blank">DOI</a></li>
+
+          <li>T. Y. Chen, F.-C. Kuo, W. Ma, W. Susilo, D. Towey, J. Voas, and Z. Q. Zhou, “Metamorphic Testing for Cybersecurity,” <em>Computer</em>, vol. 49, no. 6, pp. 48–55, 2016. <a href="https://doi.org/10.1109/MC.2016.176" target="_blank">DOI</a></li>
+
+          <li>Z. Q. Zhou, L. Sun, T. Y. Chen, and D. Towey, “Metamorphic Relations for Enhancing System Understanding and Use,” <em>IEEE Transactions on Software Engineering</em>, vol. 46, no. 10, pp. 1120–1154, 2018. <a href="https://doi.org/10.1109/TSE.2018.2876433" target="_blank">DOI</a></li>
+
+          <li>T. Y. Chen, F.-C. Kuo, H. Liu, P. L. Poon, D. Towey, T. H. Tse, and Z. Q. Zhou, “Metamorphic Testing: A Review of Challenges and Opportunities,” <em>ACM Computing Surveys</em>, vol. 51, no. 1, pp. 4:1–4:27, 2018. <a href="https://doi.org/10.1145/3143561" target="_blank">DOI</a></li>
+
+          <li>Z. Q. Zhou, S. Xiang, and T. Y. Chen, “Metamorphic Testing for Software Quality Assessment: A Study of Search Engines,” <em>IEEE Transactions on Software Engineering</em>, vol. 42, no. 3, pp. 264–284, 2016. <a href="https://doi.org/10.1109/TSE.2015.2480068" target="_blank">DOI</a></li>
+
+          <li>V. Le, M. Afshari, and Z. Su, “Compiler Validation via Equivalence Modulo Inputs,” in <em>Proceedings of PLDI 2014</em>, pp. 216–226, 2014. <a href="https://doi.org/10.1145/2594291.2594334" target="_blank">DOI</a></li>
+
+          <li>X. Lin, M. Simon, N. Niu, J. C. Carver, and D. Rouson, “Exploratory Metamorphic Testing for Scientific Software,” <em>Computing in Science and Engineering</em>, vol. 22, no. 2, pp. 78–87, 2018. <a href="https://doi.org/10.1109/MCSE.2018.2880577" target="_blank">DOI</a></li>
+
+          <li>Z. Q. Zhou, J. Zhu, T. Y. Chen, and D. Towey, “In-place Metamorphic Testing and Exploration,” in <em>Proceedings of the 7th International Workshop on Metamorphic Testing</em>, pp. 1–6, 2023. <a href="https://doi.org/10.1145/3524846.3527334" target="_blank">DOI</a></li>
+
+          <li>Y. Zhang, M. Pike, D. Towey, J. C. Han, and Z. Q. Zhou, “Preparing Future SQA Professionals: An Experience Report of Metamorphic Exploration of an Autonomous Driving System,” in <em>IEEE EDUCON 2022</em>, pp. 2121–2126, 2022. <a href="https://doi.org/10.1109/EDUCON52537.2022.9766791" target="_blank">DOI</a></li>
+
+          <li>A. Duque-Torres, D. Pfahl, C. Klammer, and S. Fischer, “Bug or not Bug? Analysing the Reasons Behind Metamorphic Relation Violations,” in <em>IEEE SANER 2023</em>, pp. 905–912, 2023. <a href="https://doi.org/10.1109/SANER56733.2023.00109" target="_blank">DOI</a></li>
+
+          <li>E. Altamimi, A. Elkawakjy, and C. Catal, “Metamorphic Relation Automation: Rationale, Challenges, and Solution Directions,” <em>Journal of Software: Evolution and Process</em>, vol. 35, no. 1, e2509, 2023. <a href="https://doi.org/10.1002/smr.2509" target="_blank">DOI</a> | <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/smr.2509" target="_blank">Link</a></li>
+
+          <li>R. Guderlei and J. Mayer, “Towards Automatic Testing of Imaging Software by Means of Random and Metamorphic Testing,” <em>International Journal of Software Engineering and Knowledge Engineering</em>, vol. 17, pp. 757–781, 2007. <a href="https://api.semanticscholar.org/CorpusID:207130515" target="_blank">Link</a></li>
+
+          <li>C. Hazott, F. Stögmüller, and D. Große, “Verifying Embedded Graphics Libraries Leveraging Virtual Prototypes and Metamorphic Testing,” in <em>ASP-DAC 2024</em>, pp. 275–281, 2024. <a href="https://doi.org/10.1109/ASP-DAC58780.2024.10473799" target="_blank">DOI</a></li>
+
+          <li>W. Wang et al., “MTTM: Metamorphic Testing for Textual Content Moderation Software,” in <em>Proceedings of ICSE 2023</em>, pp. 2387–2399, 2023. <a href="https://doi.org/10.1109/ICSE48619.2023.00200" target="_blank">DOI</a></li>
+
+          <li>Y. Zhang, Z. Ying, Y. Zhang, Q. Zhang, and D. Towey, “Exploring the Black-Box: Testing Image Synthesis Systems through Metamorphic Exploration,” in <em>IEEE COMPSAC 2025</em>, pp. 2256–2261, 2025. <a href="https://doi.org/10.1109/COMPSAC65507.2025.00317" target="_blank">DOI</a></li>
+
+          <li>C. Murphy, G. Kaiser, L. Hu, and L. Wu, “Properties of Machine Learning Applications for Use in Metamorphic Testing,” in <em>Proceedings of SEKE 2008</em>, pp. 867–872, 2008.</li>
+
+          <li>M. N. Khokhar, M. B. Bashir, and M. Fiaz, “Metamorphic Testing of AI-based Applications: A Critical Review,” <em>International Journal of Advanced Computer Science and Applications</em>, vol. 11, no. 4, 2020. <a href="https://doi.org/10.14569/IJACSA.2020.0110498" target="_blank">DOI</a></li>
+
+          <li>Y. Tian et al., “To What Extent Do DNN-based Image Classification Models Make Unreliable Inferences?” <em>Empirical Software Engineering</em>, vol. 26, no. 5, 2021. <a href="https://doi.org/10.1007/s10664-021-09985-1" target="_blank">DOI</a></li>
+
+          <li>Y. Ma, D. Towey, T. Y. Chen, and Z. Q. Zhou, “Metamorphic Testing of Fake News Detection Software,” in <em>IEEE COMPSAC 2021</em>, pp. 1508–1513, 2021. <a href="https://doi.org/10.1109/COMPSAC51774.2021.00224" target="_blank">DOI</a></li>
+
+          <li>S. Yang, D. Towey, and Z. Zhou, “Metamorphic Exploration of an Unsupervised Clustering Program,” in <em>IEEE/ACM MET 2019</em>, pp. 48–54, 2019.</li>
+
+          <li>S. Segura, A. Durán, J. Troya, and A. Ruiz-Cortés, “A Template-Based Approach to Describing Metamorphic Relations,” in <em>IEEE/ACM MET 2017</em>, pp. 3–9, 2017. <a href="https://doi.org/10.1109/MET.2017.3" target="_blank">DOI</a></li>
+
+          <li>D. Xiao, Z. Liu, and S. Wang, “PHYFU: Fuzzing Modern Physics Simulation Engines,” in <em>ASE 2023</em>, pp. 1579–1591, 2023. <a href="https://doi.org/10.1109/ASE56229.2023.00054" target="_blank">DOI</a></li>
+
+          <li>Bodmer, “TFT_eSPI: Arduino and ESP8266/ESP32 Graphics Library,” 2024. <a href="https://github.com/Bodmer/TFT_eSPI" target="_blank">Link</a></li>
+
+          <li>Z. Ying, A. G. Bellotti, J. L. Breeden, and D. Towey, “Metamorphic Testing and Exploration for Machine Learning Credit Score Models,” <em>Information and Software Technology</em>, vol. 188, article 107903, 2025. <a href="https://doi.org/10.1016/j.infsof.2025.107903" target="_blank">DOI</a> | <a href="https://www.sciencedirect.com/science/article/pii/S0950584925002423" target="_blank">Link</a></li>
+
+          <li>P. Reichert et al., “Metamorphic Testing of Machine Learning and Conceptual Hydrologic Models,” <em>Hydrology and Earth System Sciences</em>, vol. 28, no. 11, pp. 2505–2529, 2024. <a href="https://doi.org/10.5194/hess-28-2505-2024" target="_blank">DOI</a> | <a href="https://hess.copernicus.org/articles/28/2505/2024/" target="_blank">Link</a></li>
+
+          <li>D. A. Forsyth and J. Ponce, <em>Computer Vision: A Modern Approach</em>, 2nd ed. Boston, MA, USA: Pearson, 2012.</li>
+
+          <li>S. K. Nayar, K. Ikeuchi, and T. Kanade, “Extracting Shape and Reflectance of Lambertian, Specular, and Hybrid Surfaces,” Carnegie Mellon University Technical Report, 1988.</li>
+
+          <li>A. Genc, H. Sozer, F. Kıraç, and B. Aktemur, “ADVISOR: An Adjustable Framework for Test Oracle Automation of Visual Output Systems,” <em>IEEE Transactions on Reliability</em>, pp. 1–14, 2019. <a href="https://doi.org/10.1109/TR.2019.2957507" target="_blank">DOI</a></li>
+
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Production -->
+  <section id="vp">
+    <div class="container">
+      <h2 class="section-title">Virtual Production</h2>
+
+      <div class="card">
+        <ol class="reference-list">
+
+          <li>J. Y. Lam et al., “Virtual Production: Global Collaboration and Challenges,” in <em>Proceedings of IEEE COMPSAC 2025</em>, pp. 2380–2386, 2025. <a href="https://doi.org/10.1109/COMPSAC65507.2025.00334" target="_blank">DOI</a></li>
+
+          <li>N. Kadner, <em>The Virtual Production Field Guide, Volume 1</em>. Epic Games, 2019. <a href="https://cdn2.unrealengine.com/vp-field-guide-v1-3-01-f0bce45b6319.pdf" target="_blank">PDF</a></li>
+
+          <li>S. Xue, A. Agarwala, J. Dorsey, and H. E. Rushmeier, “Understanding and Improving the Realism of Image Composites,” <em>ACM Transactions on Graphics</em>, vol. 31, no. 4, pp. 84:1–84:10, 2012. <a href="https://doi.org/10.1145/2185520.2185580" target="_blank">DOI</a></li>
+
+          <li>Epic Games, “What is Virtual Production?” 2025. <a href="https://www.unrealengine.com/en-US/explainers/virtual-production/what-is-virtual-production" target="_blank">Link</a></li>
+
+          <li>Autodesk, Inc., “What Is Virtual Production?” 2025. <a href="https://www.autodesk.com/solutions/virtual-production" target="_blank">Link</a></li>
+
+          <li>A. Ilyas, S. M. Park, L. Engstrom, G. Leclerc, and A. Madry, “Datamodels: Understanding Predictions with Data and Data with Predictions,” in <em>Proceedings of ICML 2022</em>, pp. 9525–9587, 2022. <a href="https://proceedings.mlr.press/v162/ilyas22a.html" target="_blank">Link</a> | <a href="https://proceedings.mlr.press/v162/ilyas22a/ilyas22a.pdf" target="_blank">PDF</a></li>
+
+          <li>L. S. Kaufmann, F. P. Franzin, R. Menegais, and C. T. Pozzer, “Accurate Real-time Physics Simulation for Large Worlds,” in <em>VISIGRAPP 2021 - GRAPP</em>, pp. 135–142, 2021. <a href="https://doi.org/10.5220/0010194501350142" target="_blank">DOI</a></li>
+
+          <li>H. A. Rowley, Y. Jing, and S. Baluja, “Large Scale Image-Based Adult Content Filtering,” in <em>VISAPP 2006</em>, pp. 290–296, 2006.</li>
+
+          <li>D. Silva Jasaui et al., “Virtual Production: Real-Time Rendering Pipelines for Indie Studios and the Potential in Different Scenarios,” <em>Applied Sciences</em>, vol. 14, no. 6, article 2530, 2024. <a href="https://doi.org/10.3390/app14062530" target="_blank">DOI</a> | <a href="https://www.mdpi.com/2076-3417/14/6/2530" target="_blank">Link</a></li>
+
+          <li>Y. He, “Virtual Production Software Framework Comparison: A Performance Study of Unreal Engine, Unity, and Proprietary Tools,” <em>Journal of Computer Science and Artificial Intelligence</em>, vol. 3, no. 1, pp. 68–70, 2025. <a href="https://doi.org/10.54097/s34sst90" target="_blank">DOI</a></li>
+
+          <li>T. Akenine-Möller, E. Haines, and N. Hoffman, <em>Real-Time Rendering</em>, 4th ed. Boca Raton, FL, USA: A K Peters/CRC Press, 2018. <a href="https://doi.org/10.1201/b22086" target="_blank">DOI</a></li>
+
+          <li>G. Malaperdas, “Game Engines and Real-Time Rendering: The Future of Virtual Worlds,” <em>International Journal of Science, Engineering and Technology</em>, vol. 13, no. 5, 2025.</li>
+
+          <li>J. Gregory, <em>Game Engine Architecture</em>, 3rd ed. Boca Raton, FL, USA: CRC Press, 2018. <a href="https://www.gameenginebook.com/" target="_blank">Link</a></li>
+
+          <li>S. Ezhil, “A Comparative Analysis of Unity, Unreal Engine, Godot, and CryEngine: Technical Features, Licensing Models, and Suitability for Modern Game Development,” <em>Journal of Game Theory</em>, 2025. <a href="https://doi.org/10.5281/zenodo.17383448" target="_blank">DOI</a></li>
+
+          <li>X. Hu et al., “Efficient VR Rendering: Survey on Foveated, Stereo, Cloud, and Low-Power Rendering Techniques,” <em>Virtual Reality &amp; Intelligent Hardware</em>, vol. 7, no. 5, pp. 421–452, 2025. <a href="https://doi.org/10.1016/j.vrih.2025.08.003" target="_blank">DOI</a></li>
+
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unity -->
+  <section id="unity">
+    <div class="container">
+      <h2 class="section-title">Unity</h2>
+
+      <div class="card">
+        <ol class="reference-list">
+
+          <li>Unity Technologies, “How to Run Automated Tests for Your Games with the Unity Test Framework,” 2023. <a href="https://unity.com/how-to/automated-tests-unity-test-framework" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “UnityTest Attribute,” 2021. <a href="https://docs.unity3d.com/Packages/com.unity.test-framework@1.1/manual/reference-attribute-unitytest.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “Edit Mode vs. Play Mode Tests,” 2022. <a href="https://docs.unity3d.com/Packages/com.unity.test-framework@1.1/manual/edit-mode-vs-play-mode-tests.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “Manually Simulating Physics,” 2023. <a href="https://docs.unity3d.com/Manual/ManualFixedUpdatePhysics.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “RenderTexture,” 2023. <a href="https://docs.unity3d.com/ScriptReference/RenderTexture.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “Introduction to the Camera View,” 2026. <a href="https://docs.unity3d.com/Manual/UnderstandingFrustum.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “Physics Overview.” <a href="https://docs.unity3d.com/Manual/PhysicsOverview.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “Cameras,” 2026. <a href="https://docs.unity3d.com/Manual/Cameras.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “NavMesh Surface Component Reference,” 2026. <a href="https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html" target="_blank">Link</a></li>
+
+          <li>Unity Technologies, “NavMeshAgent,” 2026. <a href="https://docs.unity3d.com/ScriptReference/AI.NavMeshAgent.html" target="_blank">Link</a></li>
+
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+    <p>
+      This work is licensed under 
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">
+        CC BY 4.0
+      </a>.
+      You are free to share and adapt this material with appropriate attribution.
+    </p>
+
+  </div>
+  
+</footer>
+
+</body>
+</html>

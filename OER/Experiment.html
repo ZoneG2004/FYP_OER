@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment Details</title>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --text: #ecf1ff;
+      --muted: #b7c2e6;
+      --accent: #7aa2ff;
+      --accent-2: #9fe3d8;
+      --shadow: 0 18px 45px rgba(0,0,0,0.25);
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #09101d 0%, #0b1020 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 16, 29, 0.86);
+      border-bottom: 1px solid rgba(122,162,255,0.15);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(122,162,255,0.1);
+      border: 1px solid rgba(122,162,255,0.24);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 56px 0 24px;
+    }
+
+    .hero-card,
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(122,162,255,0.18);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .span-6 {
+      grid-column: span 6;
+    }
+
+    .span-12 {
+      grid-column: span 12;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .list li {
+      margin-bottom: 8px;
+    }
+
+    .code-block {
+      background: #080d1a;
+      border: 1px solid rgba(122,162,255,0.18);
+      border-radius: 16px;
+      padding: 18px;
+      overflow-x: auto;
+      color: #dce7ff;
+      font-family: Consolas, Menlo, Monaco, monospace;
+      font-size: 0.92rem;
+      white-space: pre;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(122,162,255,0.1);
+      border: 1px solid rgba(122,162,255,0.18);
+      color: #d9e4ff;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(122,162,255,0.12);
+      color: var(--muted);
+      padding: 28px 0 40px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 800px) {
+      .span-6 { grid-column: span 12; }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
+  <style>
+.result-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.result-images figure {
+  margin: 0;
+  width: min(280px, 100%);
+}
+
+.result-images img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(122,162,255,0.18);
+}
+
+.result-images figcaption {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+  background: rgba(8,13,26,0.45);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--accent-2);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+th, td {
+  border: 1px solid rgba(122,162,255,0.18);
+  padding: 10px 12px;
+  text-align: left;
+  color: #ecf1ff;
+  font-size: 0.92rem;
+}
+
+th {
+  background: rgba(122,162,255,0.12);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">Experiment Details</div>
+    <a class="btn" href="GeZhangOER.html">Back to Home</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <h1>Experimental Steps, Code, and Results</h1>
+        <p class="muted">
+          This page explains how the Unity-based metamorphic testing experiments were conducted,
+          including PlayMode Test setup, scene configuration, object components, test code, and
+          result analysis for camera, rendering, physics simulation, AI navigation, and HMR-based
+          Metamorphic Exploration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">1. How to Run the Tests in Unity</h2>
+
+      <div class="card">
+        <h3>Opening the PlayMode Test Panel</h3>
+        <ol class="list">
+          <li>Open the Unity project.</li>
+          <li>Go to <strong>Window → General → Test Runner</strong>.</li>
+          <li>Switch from <strong>EditMode</strong> to <strong>PlayMode</strong>.</li>
+          <li>Create or select the PlayMode test assembly.</li>
+          <li>Place the test scripts inside the PlayMode test folder.</li>
+          <li>Click <strong>Run All</strong> or run a specific test case.</li>
+        </ol>
+
+        <p class="muted">
+          PlayMode tests are used because they execute inside Unity’s runtime environment,
+          allowing the experiments to observe real camera rendering, physics simulation,
+          AI navigation, and frame-based behavior.
+        </p>
+      </div>
+    </div>
+  </section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">2. Scene Setup for HMR-based Metamorphic Exploration</h2>
+
+    <div class="card">
+
+      <h3>Overview</h3>
+      <p class="muted">
+        Unlike MR experiments that are executed using PlayMode tests, HMR-based Metamorphic
+        Exploration (ME) experiments are conducted directly within the Unity scene and
+        executed by entering Play Mode.
+      </p>
+
+      <h3>Step 1: Create Required GameObjects</h3>
+      <p class="muted">
+        In the <strong>Hierarchy</strong> panel, create the following objects:
+      </p>
+
+      <ul class="list">
+        <li>An empty GameObject named <strong>PhysicsMEManager</strong></li>
+        <li>A camera named <strong>OverlayCamera</strong></li>
+      </ul>
+
+      <!-- Figure 1 -->
+      <img src="images/hierarchy.png" alt="Unity Hierarchy Setup"
+           style="width:20%; max-width:600px; margin:16px 0; border-radius:12px;">
+
+      <p class="muted">
+        The hierarchy should include the main camera, lighting, and the two newly created objects
+        as shown above.
+      </p>
+
+      <h3>Step 2: Configure PhysicsMEManager</h3>
+      <p class="muted">
+        Attach the following components to <strong>PhysicsMEManager</strong>:
+      </p>
+
+      <ul class="list">
+        <li><strong>Physics HMR Interactive Demo (Script)</strong></li>
+        <li><strong>Camera Screenshot Exporter (Script)</strong></li>
+      </ul>
+
+      <!-- Figure 1 -->
+      <img src="images/components.png" alt="Unity Components Setup"
+           style="width:50%; max-width:600px; margin:16px 0; border-radius:12px;">
+
+      <p class="muted">
+        These components control the execution of the HMR experiment, including scene
+        initialization, transformation (e.g., translation), simulation execution, and
+        result recording.
+      </p>
+
+      <h3>Step 3: Configure OverlayCamera</h3>
+      <p class="muted">
+        Attach the following component to <strong>OverlayCamera</strong>:
+      </p>
+
+      <ul class="list">
+        <li><strong>Simple Free Camera (Script)</strong></li>
+      </ul>
+
+      <p class="muted">
+        The OverlayCamera is used for observing the scene and capturing outputs during
+        the experiment.
+      </p>
+
+      <h3>Step 4: Add Scene Objects</h3>
+      <ul class="list">
+        <li>Create multiple spheres with <strong>Rigidbody</strong> and <strong>Collider</strong>.</li>
+        <li>Add a ground plane for collision interaction.</li>
+        <li>Optionally add obstacles for complex HMR scenarios.</li>
+      </ul>
+
+      <h3>Step 5: Run the Experiment</h3>
+      <ol class="list">
+        <li>Ensure all objects are correctly configured.</li>
+        <li>Click the <strong>Play</strong> button in Unity.</li>
+        <img src="images/play.png" alt="Unity Components Setup"
+           style="width:50%; max-width:600px; margin:16px 0; border-radius:12px;">
+        <li>The <strong>PhysicsMEManager</strong> will automatically execute the experiment.</li>
+        <li>Observe object behavior and results.</li>
+      </ol>
+
+    </div>
+      <h3>Step 7: Runtime Control Panel</h3>
+
+<p class="muted">
+  After the experiment starts, a runtime control panel will appear in the scene.
+  This panel allows testers to interactively modify parameters and observe how the
+  system behaves under different configurations in real time.
+</p>
+
+<img src="./images/control_panel.png" alt="Runtime Control Panel"
+     style="width:20%; max-width:700px; margin:16px 0; border-radius:12px; border:1px solid rgba(122,162,255,0.18);">
+
+
+<h3>Step 7: Runtime Control Panel Variables</h3>
+
+<p class="muted">
+  The runtime control panel allows testers to adjust HMR experiment parameters directly
+  during execution. These parameters control scene generation, simulation behavior,
+  tolerance thresholds, visualization, and result interpretation.
+</p>
+
+<div class="grid">
+
+  <div class="card span-6">
+    <h3>Input Parameters</h3>
+    <ul class="list">
+      <li><strong>Seed:</strong> Random seed used to control the generation of spheres and obstacles. The same seed usually generates the same scene.</li>
+      <li><strong>Body Count:</strong> Number of rigidbody spheres participating in the physics simulation.</li>
+      <li><strong>Obstacle Count:</strong> Number of static obstacles in the scene.</li>
+      <li><strong>Simulation Time:</strong> Total duration of the physics simulation in seconds.</li>
+      <li><strong>Initial Speed Scale:</strong> Controls the magnitude range of the initial velocities of the spheres. A larger value produces stronger initial movement.</li>
+      <li><strong>Offset Magnitude:</strong> Distance by which the follow-up scene is globally translated from the source scene. This is used to test global translation invariance.</li>
+      <li><strong>Pos Tolerance:</strong> Position tolerance used to determine whether corresponding final sphere positions are sufficiently close.</li>
+      <li><strong>Vel Tolerance:</strong> Velocity tolerance used to determine whether corresponding final sphere velocities are sufficiently close.</li>
+    </ul>
+  </div>
+
+  <div class="card span-6">
+    <h3>Runtime Options</h3>
+    <ul class="list">
+      <li><strong>Keep Scene After Run:</strong> Determines whether the generated scene is kept after the experiment finishes, making it easier to inspect the result.</li>
+      <li><strong>Pause After Run:</strong> Determines whether Unity pauses after the run, allowing testers to take screenshots or inspect the final state.</li>
+      <li><strong>Visualize Step By Step:</strong> Enables step-by-step visualization of the simulation process, making sphere movement and collision behavior easier to observe.</li>
+      <li><strong>Step Visual Delay:</strong> Delay time between visualization steps. A larger value slows down the playback.</li>
+    </ul>
+  </div>
+
+  <div class="card span-12">
+    <h3>Result Outputs</h3>
+    <ul class="list">
+      <li><strong>Pass:</strong> Indicates whether the current test passes. <code>True</code> means the HMR holds under the current parameters, while <code>False</code> means it is violated.</li>
+      <li><strong>Max Pos Err:</strong> Maximum final position error among all spheres.</li>
+      <li><strong>Mean Pos Err:</strong> Average final position error across all spheres.</li>
+      <li><strong>Max Vel Err:</strong> Maximum final velocity error among all spheres.</li>
+      <li><strong>Fail Bodies:</strong> Number of spheres whose position or velocity error exceeds the tolerance threshold.</li>
+      <li><strong>First Fail Body:</strong> Index of the first sphere detected as failed. It is recorded according to checking order and does not necessarily indicate the earliest source of error.</li>
+      <li><strong>Divergence Time:</strong> Approximate time when the two scenes first exceed the tolerance threshold. A value of <code>-1</code> usually means no obvious divergence was detected during simulation.</li>
+    </ul>
+
+    <p class="muted">
+      Each test result is automatically saved to:
+      <code>YourProject/ExperimentResults/PhysicsHMRLog.txt</code>
+    </p>
+  </div>
+
+</div>
+  </div>
+</section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">3. Testing Workflow</h2>
+
+      <div class="card">
+        <ol class="list">
+          <li>Construct a source test scene in Unity.</li>
+          <li>Generate a follow-up scene according to the corresponding MR or HMR.</li>
+          <li>Run the source and follow-up tests in PlayMode.</li>
+          <li>For camera and rendering tests, capture rendered images through RenderTexture.</li>
+          <li>For physics tests, manually advance the simulation using fixed time steps.</li>
+          <li>For AI navigation tests, sample agent trajectories and calculate path length.</li>
+          <li>Compare the source and follow-up outputs according to the defined MR or HMR.</li>
+          <li>Record whether the relation holds, is violated, or requires further interpretation.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+  <div class="container">
+    <h2 class="section-title">4. Experimental Code</h2>
+
+    <div class="grid">
+
+      <div class="card span-6">
+        <h3>Camera and Rendering Tests</h3>
+        <p class="muted">
+          Includes tests for camera rotation, projected area, lighting intensity,
+          brightness, and clipping behavior.
+        </p>
+
+        <a class="btn" href="downloads/Camera.zip" download>
+          Download Camera Test Code
+        </a>
+      </div>
+
+      <div class="card span-6">
+        <h3>Physics Simulation Tests</h3>
+        <p class="muted">
+          Includes free-fall simulation, translation invariance, and final position comparison.
+        </p>
+
+        <a class="btn" href="downloads/PhysicsSimulation.zip" download>
+          Download Physics Test Code
+        </a>
+      </div>
+
+      <div class="card span-6">
+        <h3>AI Navigation Tests</h3>
+        <p class="muted">
+          Includes NavMesh trajectory consistency and optimal path validation.
+        </p>
+
+        <a class="btn" href="downloads/AINavigation.zip" download>
+          Download Navigation Test Code
+        </a>
+      </div>
+
+      <div class="card span-6">
+        <h3>HMR / Metamorphic Exploration Code</h3>
+        <p class="muted">
+          Includes scene-based experimental scripts such as PhysicsMEManager and related components.
+        </p>
+
+        <a class="btn" href="HMR.zip" download>
+          Download HMR Code
+        </a>
+      </div>
+      
+    </div>
+
+    <div class="card span-6", style="margin-top: 24px;">
+        <h3>Download Full Unity Project</h3>
+        <p class="muted">
+          The complete Unity project includes the configured scenes, test scripts,
+          required objects, components, experimental setup, and result logging structure.
+        </p>
+
+        <p class="muted">
+          Users can download the full project and open it directly in Unity to reproduce
+          or extend the experiments.
+        </p>
+
+        <a class="btn" href="downloads/unity_project.zip" download>
+          Download Full Unity Project
+        </a>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+
+    <h2 class="section-title">Experimental Results and Analysis</h2>
+
+    <div class="card">
+      <p class="muted">
+        This section presents representative experimental results for the defined MRs and HMRs.
+        The results include numerical outputs, visual comparisons, and parameter-based analysis.
+      </p>
+    </div>
+
+    <!-- MR1 -->
+    <div class="card">
+      <h3>MR1: Object Visibility and Projected Area Stability Under Small Camera Rotation</h3>
+
+      <p>
+        Using the source test case θ<sub>1</sub> = 0 and the follow-up test case θ<sub>2</sub> = 5,
+        the output results are A(θ<sub>1</sub>) = 20722.37 and A(θ<sub>2</sub>) = 20811.98.
+        The threshold is set to ε = 0.3. Therefore, diff = 0.0043 &lt; ε.
+      </p>
+
+      <p>
+        This indicates that the relative change in the projected area is very small and satisfies
+        the constraint defined by the MR. The test is considered to pass.
+      </p>
+
+      <div class="result-images">
+        <figure>
+          <img src="./images/MR1_1.png" alt="MR1 theta 10">
+          <figcaption>θ<sub>1</sub> = 10</figcaption>
+        </figure>
+
+        <figure>
+          <img src="./images/MR1_2.png" alt="MR1 theta 20">
+          <figcaption>θ<sub>2</sub> = 20</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- MR2 -->
+    <div class="card">
+      <h3>MR2: Relationship Between Light Intensity and Reflected Brightness</h3>
+
+      <p>
+        Using source test case L<sub>1</sub> = 0 and follow-up test case L<sub>2</sub> = 0.3,
+        the output results are B(L<sub>1</sub>) = 0.4582902 and B(L<sub>2</sub>) = 0.5461844.
+        The threshold is set to ε = 0.002. Therefore, diff = 0.1917 &gt; ε.
+      </p>
+
+      <p>
+        This indicates that the reflected brightness increases with the light intensity and satisfies
+        the constraint defined by the MR. The test is considered to pass.
+      </p>
+
+      <div class="result-images">
+        <figure>
+          <img src="./images/MR2_1.png" alt="MR2 light intensity 10">
+          <figcaption>L<sub>1</sub> = 10</figcaption>
+        </figure>
+
+        <figure>
+          <img src="./images/MR2_2.png" alt="MR2 light intensity 20">
+          <figcaption>L<sub>2</sub> = 20</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- MR3 -->
+    <div class="card">
+      <h3>MR3: Relationship Between Camera–Object Distance and Projected Area</h3>
+
+      <p>
+        Using source test case d<sub>1</sub> = 10 and follow-up test case d<sub>2</sub> = 20,
+        the output results are A(d<sub>1</sub>) = 4649.616 and A(d<sub>2</sub>) = 1103.556.
+      </p>
+
+      <p>
+        The projected area decreases as the distance increases, which is consistent with the
+        perspective projection property defined by the MR. Therefore, the test is considered to pass.
+      </p>
+
+      <div class="result-images">
+        <figure>
+          <img src="./images/MR3_1.png" alt="MR3 distance 10">
+          <figcaption>d<sub>1</sub> = 10</figcaption>
+        </figure>
+
+        <figure>
+          <img src="./images/MR3_2.png" alt="MR3 distance 20">
+          <figcaption>d<sub>1</sub> = 20</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- MR4 -->
+    <div class="card">
+      <h3>MR4: Visibility Inside and Outside the Clipping Boundary</h3>
+
+      <p>
+        Setting the camera's clipping boundaries to (0.1, 50), using source test case d<sub>1</sub> = 20
+        and follow-up test case d<sub>2</sub> = 60, the output results are I(d<sub>1</sub>) = True
+        and I(d<sub>2</sub>) = False.
+      </p>
+
+      <p>
+        This indicates that the object is visible within the clipping range and correctly removed when it
+        exceeds the far clipping plane. Therefore, the test is considered to pass.
+      </p>
+
+      <div class="result-images">
+        <figure>
+          <img src="./images/MR4_1.png" alt="MR4 inside view frustum">
+          <figcaption>d<sub>1</sub> = 20</figcaption>
+        </figure>
+
+        <figure>
+          <img src="./images/MR4_2.png" alt="MR4 outside view frustum">
+          <figcaption>d<sub>2</sub> = 60</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- MR5 -->
+    <div class="card">
+      <h3>MR5: Translational Invariance of a Single Sphere in Free Fall</h3>
+
+      <p>
+        With Offset = 10000 and ε = 0.01, the source test case p<sub>A</sub> is set at the origin
+        p<sub>A</sub> = (0, 0, 0), and the follow-up test case is p<sub>B</sub> = p<sub>A</sub> + Offset.
+      </p>
+
+      <p>
+        After the same physical simulation for 3 seconds, the output results are
+        f<sub>A</sub> = (0.00, -486.48, 0.00), f<sub>B</sub> = (0.00, -486.48, 0.00),
+        and dis = 0.0003051758. The difference is negligible and within the threshold ε,
+        indicating that the simulation results remain consistent under translation.
+        Therefore, the test is considered to pass.
+      </p>
+    </div>
+
+    <!-- MR6 -->
+    <div class="card">
+      <h3>MR6: Global Translation Invariance of Navigation Trajectories</h3>
+
+      <p>
+        The offset is set to 1000, the navigation simulation time is set to 10 seconds,
+        and the sampling interval is set to 0.1 seconds. An agent is considered to have reached
+        the goal when its distance to the goal is less than 0.2.
+      </p>
+
+      <p>
+        The source scene and the follow-up scene are identical in layout, both consisting of a floor,
+        several obstacles, a start point S = (0, 0.1, -8), and a goal point E = (0, 0.1, 8).
+        Two NavMeshAgents A and B with identical parameter settings are assigned the same navigation task.
+        The threshold ε<sub>p</sub> is set to 0.2.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Navigation trajectory sampling points</caption>
+          <thead>
+            <tr>
+              <th>diff</th>
+              <th>p<sub>i</sub></th>
+              <th>q<sub>i</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>diff=2.336579</td><td>p<sub>40</sub>=(0.45, 0.08, 4.98)</td><td>q<sub>40</sub>=(-1.82, 0.08, 4.40)</td></tr>
+            <tr><td>diff=2.144549</td><td>p<sub>41</sub>=(0.40, 0.08, 5.32)</td><td>q<sub>41</sub>=(-1.66, 0.08, 4.72)</td></tr>
+            <tr><td>diff=1.95016</td><td>p<sub>42</sub>=(0.34, 0.08, 5.68)</td><td>q<sub>42</sub>=(-1.50, 0.08, 5.04)</td></tr>
+            <tr><td>diff=1.77075</td><td>p<sub>43</sub>=(0.29, 0.08, 6.02)</td><td>q<sub>43</sub>=(-1.34, 0.08, 5.34)</td></tr>
+            <tr><td>diff=1.594483</td><td>p<sub>44</sub>=(0.24, 0.08, 6.36)</td><td>q<sub>44</sub>=(-1.19, 0.08, 5.65)</td></tr>
+            <tr><td>diff=1.426385</td><td>p<sub>45</sub>=(0.19, 0.08, 6.71)</td><td>q<sub>45</sub>=(-1.03, 0.08, 5.97)</td></tr>
+            <tr><td>diff=1.272605</td><td>p<sub>46</sub>=(0.14, 0.08, 7.05)</td><td>q<sub>46</sub>=(-0.87, 0.08, 6.28)</td></tr>
+            <tr><td>diff=1.115722</td><td>p<sub>47</sub>=(0.09, 0.08, 7.36)</td><td>q<sub>47</sub>=(-0.71, 0.08, 6.59)</td></tr>
+            <tr><td>diff=0.9336222</td><td>p<sub>48</sub>=(0.06, 0.08, 7.61)</td><td>q<sub>48</sub>=(-0.55, 0.08, 6.91)</td></tr>
+            <tr><td>diff=0.7231472</td><td>p<sub>49</sub>=(0.03, 0.08, 7.80)</td><td>q<sub>49</sub>=(-0.40, 0.08, 7.22)</td></tr>
+            <tr><td>diff=0.5225772</td><td>p<sub>50</sub>=(0.01, 0.08, 7.93)</td><td>q<sub>50</sub>=(-0.26, 0.08, 7.48)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        It can be observed that the deviations of all sampled points listed in the table exceed the threshold
+        ε<sub>p</sub>. Therefore, this result violates the MR. Although both agents eventually reached the goal,
+        substantial discrepancies can still be observed in their motion trajectories.
+      </p>
+    </div>
+
+    <!-- MR7 -->
+    <div class="card">
+      <h3>MR7: Optimal Path Adoption When Task Becomes Simpler</h3>
+
+      <p>
+        The navigation scenario is configured as a corridor-like environment on a large ground plane.
+        In the source scene, an obstacle O blocks the shorter route, forcing the agent to take a longer path.
+        In the follow-up scene, obstacle O is removed, allowing the shorter path to be traversed.
+      </p>
+
+      <p>
+        The improvement margin is set to ε<sub>I</sub> = 2.
+        The recorded path lengths are L(P<sub>s</sub>) = 28.39878 and L(P<sub>f</sub>) = 19.46493.
+      </p>
+
+      <div class="formula">
+|L(P<sub>s</sub>) - L(P<sub>f</sub>)| = 8.93385 &gt; ε<sub>I</sub>
+      </div>
+
+      <p>
+        This indicates that when a better route becomes available, the agent is able to identify and adopt
+        the more efficient path, which is consistent with the property defined by the MR.
+      </p>
+    </div>
+
+    <!-- HMR -->
+    <div class="card">
+      <h3>HMR1: Global Translation Invariance in Complex Physics Scenes</h3>
+
+      <p>
+        Offset = 10000 and ε = 0.05f. The test scenario is set up as a large platform with fixed obstacles.
+        Eight identical spheres are placed at random locations, and initial velocities and directions are assigned
+        to these spheres. These parameters are exactly the same in both the source and follow-up test cases.
+      </p>
+
+      <h4>HMR Results Under Offset = 10000</h4>
+      <div class="table-wrap">
+        <table>
+          <caption>HMR Offset = 10000</caption>
+          <thead>
+            <tr>
+              <th>dis</th>
+              <th>f<sup>A</sup><sub>i</sub></th>
+              <th>f<sup>B</sup><sub>i</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>dis=0.01443483</td><td>f<sup>A</sup><sub>0</sub>=(-4.35, 0.35, 0.49)</td><td>f<sup>B</sup><sub>0</sub>=(-4.35, 0.34, 0.48)</td></tr>
+            <tr><td>dis=0.5442069</td><td>f<sup>A</sup><sub>1</sub>=(0.98, 0.32, 3.29)</td><td>f<sup>B</sup><sub>1</sub>=(0.54, 0.32, 2.96)</td></tr>
+            <tr><td>dis=0.02342939</td><td>f<sup>A</sup><sub>2</sub>=(2.18, 0.29, 6.14)</td><td>f<sup>B</sup><sub>2</sub>=(2.18, 0.29, 6.11)</td></tr>
+            <tr><td>dis=0.0462558</td><td>f<sup>A</sup><sub>3</sub>=(2.88, 0.50, -2.32)</td><td>f<sup>B</sup><sub>3</sub>=(2.86, 0.50, -2.36)</td></tr>
+            <tr><td>dis=0.01398696</td><td>f<sup>A</sup><sub>4</sub>=(2.66, 0.25, 3.22)</td><td>f<sup>B</sup><sub>4</sub>=(2.65, 0.25, 3.23)</td></tr>
+            <tr><td>dis=0.05660359</td><td>f<sup>A</sup><sub>5</sub>=(5.85, 0.22, 0.30)</td><td>f<sup>B</sup><sub>5</sub>=(5.83, 0.21, 0.35)</td></tr>
+            <tr><td>dis=0.7871701</td><td>f<sup>A</sup><sub>6</sub>=(1.26, 0.45, 2.08)</td><td>f<sup>B</sup><sub>6</sub>=(1.84, 0.45, 2.61)</td></tr>
+            <tr><td>dis=0.4116461</td><td>f<sup>A</sup><sub>7</sub>=(-0.78, 0.30, -1.34)</td><td>f<sup>B</sup><sub>7</sub>=(-0.93, 0.30, -0.96)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>HMR Results Under Offset = 1000</h4>
+      <div class="table-wrap">
+        <table>
+          <caption>HMR Offset = 1000</caption>
+          <thead>
+            <tr>
+              <th>dis</th>
+              <th>f<sup>A</sup><sub>i</sub></th>
+              <th>f<sup>B</sup><sub>i</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>dis=0.001382876</td><td>f<sup>A</sup><sub>0</sub>=(-4.35, 0.35, 0.49)</td><td>f<sup>B</sup><sub>0</sub>=(-4.35, 0.35, 0.49)</td></tr>
+            <tr><td>dis=0.00250502</td><td>f<sup>A</sup><sub>1</sub>=(0.98, 0.32, 3.29)</td><td>f<sup>B</sup><sub>1</sub>=(0.98, 0.32, 3.29)</td></tr>
+            <tr><td>dis=0.001908644</td><td>f<sup>A</sup><sub>2</sub>=(2.18, 0.29, 6.14)</td><td>f<sup>B</sup><sub>2</sub>=(2.18, 0.29, 6.14)</td></tr>
+            <tr><td>dis=0.0005572461</td><td>f<sup>A</sup><sub>3</sub>=(2.88, 0.50, -2.32)</td><td>f<sup>B</sup><sub>3</sub>=(2.88, 0.50, -2.32)</td></tr>
+            <tr><td>dis=0.002661557</td><td>f<sup>A</sup><sub>4</sub>=(2.66, 0.25, 3.22)</td><td>f<sup>B</sup><sub>4</sub>=(2.66, 0.25, 3.22)</td></tr>
+            <tr><td>dis=0.002641221</td><td>f<sup>A</sup><sub>5</sub>=(5.85, 0.22, 0.30)</td><td>f<sup>B</sup><sub>5</sub>=(5.85, 0.22, 0.30)</td></tr>
+            <tr><td>dis=0.001955467</td><td>f<sup>A</sup><sub>6</sub>=(1.26, 0.45, 2.08)</td><td>f<sup>B</sup><sub>6</sub>=(1.26, 0.45, 2.08)</td></tr>
+            <tr><td>dis=0.004278023</td><td>f<sup>A</sup><sub>7</sub>=(-0.78, 0.30, -1.34)</td><td>f<sup>B</sup><sub>7</sub>=(-0.78, 0.30, -1.34)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Under Offset = 1000, the deviations are consistently small, suggesting that the simulation remains stable.
+        Under Offset = 10000, larger deviations are observed for some objects. This suggests that increasing world
+        coordinate values may reduce the consistency of the physics simulation.
+      </p>
+    </div>
+
+    <!-- HMR PARAMETER RESULTS -->
+    <div class="card">
+      <h3>HMR Results Under Different Parameter Settings</h3>
+
+      <div class="table-wrap">
+        <table>
+          <caption>HMR results under different parameter settings</caption>
+          <thead>
+            <tr>
+              <th>runID</th>
+              <th>bodyCount</th>
+              <th>obstacleCount</th>
+              <th>simulationTime</th>
+              <th>initialSpeed</th>
+              <th>offset</th>
+              <th>pass</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>8</td><td>4</td><td>4.000</td><td>2.000</td><td>100.000</td><td>True</td></tr>
+            <tr><td>1</td><td>20</td><td>10</td><td>4.000</td><td>2.000</td><td>100.000</td><td>False</td></tr>
+            <tr><td>2</td><td>10</td><td>10</td><td>4.000</td><td>2.000</td><td>100.000</td><td>True</td></tr>
+            <tr><td>3</td><td>8</td><td>4</td><td>10.000</td><td>2.000</td><td>100.000</td><td>True</td></tr>
+            <tr><td>4</td><td>8</td><td>4</td><td>20.000</td><td>2.000</td><td>100.000</td><td>True</td></tr>
+            <tr><td>5</td><td>8</td><td>4</td><td>4.000</td><td>2.000</td><td>1000.000</td><td>True</td></tr>
+            <tr><td>6</td><td>8</td><td>4</td><td>10.000</td><td>2.000</td><td>1000.000</td><td>False</td></tr>
+            <tr><td>7</td><td>8</td><td>4</td><td>4.000</td><td>5.000</td><td>100.000</td><td>True</td></tr>
+            <tr><td>8</td><td>8</td><td>4</td><td>4.000</td><td>10.000</td><td>100.000</td><td>True</td></tr>
+            <tr><td>9</td><td>8</td><td>4</td><td>4.000</td><td>30.000</td><td>100.000</td><td>True</td></tr>
+            <tr><td>10</td><td>8</td><td>4</td><td>4.000</td><td>30.000</td><td>1000.000</td><td>True</td></tr>
+            <tr><td>11</td><td>8</td><td>4</td><td>4.000</td><td>30.000</td><td>10000.000</td><td>False</td></tr>
+            <tr><td>12</td><td>8</td><td>4</td><td>10.000</td><td>30.000</td><td>1000.000</td><td>True</td></tr>
+            <tr><td>13</td><td>8</td><td>4</td><td>20.000</td><td>30.000</td><td>1000.000</td><td>False</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        From runID 0, 1, and 2, it can be observed that even under a relatively small spatial translation
+        (offset = 100), the test may still fail when the numbers of spheres and obstacles increase.
+        This may indicate that a larger number of spheres and obstacles makes the physical simulation
+        more complex.
+      </p>
+
+      <p>
+        From runID 3, 4, 5, and 6, the test passes when offset = 100 and the simulation time is 10 or 20,
+        and also passes when offset = 1000 and the simulation time is 4. However, when offset = 1000 and
+        simulation time increases to 10, the test fails. This suggests that a larger spatial translation may
+        amplify numerical errors, while longer simulation time allows such errors to accumulate.
+      </p>
+
+      <p>
+        From runID 7 to 11, increasing the initial speed does not substantially change the outcome.
+        However, when offset increases from 100 to 10000, the test changes from pass to fail, suggesting
+        that offset is a more significant factor than initial speed.
+      </p>
+
+      <p>
+        The results of runID 6 and 12 are noteworthy. These two test cases share the same offset,
+        simulation time, and numbers of spheres and obstacles, but runID 6 fails whereas runID 12 passes.
+        This suggests that under certain parameter combinations, the effect of initial speed on simulation
+        consistency may not be monotonic.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <p>
+      This work is licensed under 
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">
+        CC BY 4.0
+      </a>.
+      You are free to share and adapt this material with appropriate attribution.
+    </p>
+
+  </div>
+</footer>
+
+</body>
+</html>

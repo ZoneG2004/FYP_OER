@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metamorphic Testing for Virtual Production Software</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #182142;
+      --text: #ecf1ff;
+      --muted: #b7c2e6;
+      --line: #2a3563;
+      --accent: #7aa2ff;
+      --accent-2: #9fe3d8;
+      --shadow: 0 18px 45px rgba(0,0,0,0.25);
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #09101d 0%, #0b1020 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 16, 29, 0.82);
+      border-bottom: 1px solid rgba(122, 162, 255, 0.15);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: flex-end;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 72px 0 42px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top right, rgba(122,162,255,0.18), transparent 28%), var(--panel);
+      border: 1px solid rgba(122,162,255,0.18);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 42px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid rgba(159, 227, 216, 0.3);
+      border-radius: 999px;
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      background: rgba(159, 227, 216, 0.08);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(122,162,255,0.26);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #09101d;
+    }
+
+    .btn-secondary {
+      background: rgba(122,162,255,0.08);
+      color: var(--text);
+    }
+
+    main { padding-bottom: 56px; }
+
+    section { padding: 28px 0; }
+
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--panel);
+      border: 1px solid rgba(122,162,255,0.14);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .list { margin: 0; padding-left: 20px; }
+
+    .list li { margin-bottom: 8px; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(122,162,255,0.1);
+      border: 1px solid rgba(122,162,255,0.18);
+      color: #d9e4ff;
+      font-size: 0.9rem;
+    }
+
+    .timeline {
+      border-left: 2px solid rgba(122,162,255,0.22);
+      margin-left: 6px;
+      padding-left: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(122,162,255,0.18);
+    }
+
+    .mr-box {
+      background: rgba(159, 227, 216, 0.06);
+      border: 1px solid rgba(159, 227, 216, 0.18);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .formula {
+      font-family: Consolas, Menlo, Monaco, monospace;
+      color: #dce7ff;
+      background: rgba(10,16,33,0.65);
+      border: 1px solid rgba(122,162,255,0.16);
+      padding: 12px 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    .reference-list { padding-left: 20px; margin: 0; }
+
+    .reference-list li { margin-bottom: 10px; }
+
+    footer {
+      border-top: 1px solid rgba(122,162,255,0.12);
+      color: var(--muted);
+      padding: 28px 0 40px;
+      font-size: 0.95rem;
+    }
+
+    .small { font-size: 0.92rem; color: var(--muted); }
+
+    @media (min-width: 760px) {
+      .span-6 { grid-column: span 6; }
+      .span-4 { grid-column: span 4; }
+      .span-8 { grid-column: span 8; }
+    }
+
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+      .hero-card { padding: 28px; }
+      .nav { flex-direction: column; align-items: flex-start; }
+      .nav-links { justify-content: flex-start; }
+    }
+    .mr-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.72);
+      z-index: 9999;
+      padding: 32px 16px;
+      overflow-y: auto;
+    }
+
+    .mr-modal {
+      display: none;
+      width: min(900px, 100%);
+      margin: 32px auto;
+      background: #121933;
+      border: 1px solid rgba(122,162,255,0.18);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+      color: #ecf1ff;
+      position: relative;
+    }
+
+    .mr-modal h3 {
+      margin-bottom: 10px;
+    }
+
+    .mr-modal h4 {
+      margin-top: 18px;
+      margin-bottom: 8px;
+      color: #9fe3d8;
+      font-size: 1rem;
+    }
+
+    .mr-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(122,162,255,0.12);
+      color: #ecf1ff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .mr-close:hover {
+      background: rgba(122,162,255,0.22);
+    }
+
+    .card {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<script>
+  function openMRModal(modalId) {
+    const overlay = document.getElementById('mr-modal-overlay');
+    const allModals = document.querySelectorAll('.mr-modal');
+
+    allModals.forEach(modal => {
+      modal.style.display = 'none';
+    });
+
+    overlay.style.display = 'block';
+    document.getElementById(modalId).style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function forceCloseMRModal() {
+    const overlay = document.getElementById('mr-modal-overlay');
+    const allModals = document.querySelectorAll('.mr-modal');
+
+    allModals.forEach(modal => {
+      modal.style.display = 'none';
+    });
+
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function closeMRModal(event) {
+    if (event.target.id === 'mr-modal-overlay') {
+      forceCloseMRModal();
+    }
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      forceCloseMRModal();
+    }
+  });
+</script>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">MT for Virtual Production Software</div>
+    <nav class="nav-links">
+      <a href="#intro">Introduction</a>
+      <a href="#author">Author</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#reason">Motivation</a>
+      <a href="#testing">Testing</a>
+      <a href="#mr">MR Library</a>
+      <a href="#experiment">Experiment</a>
+      <a href="#useful-literature">Useful Literatures</a>
+      <a href="#references">References</a>
+    </nav>
+  </div>
+</header>
+<!-- Modal Overlay -->
+<div id="mr-modal-overlay" class="mr-modal-overlay" onclick="closeMRModal(event)">
+  
+  <!-- MR1 -->
+  <div id="mr1-modal" class="mr-modal">
+    <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+    <h3>MR1: Object Visibility and Projected Area Stability Under Small Camera Rotation</h3>
+    <p><strong>Domain:</strong> Unity real-time rendering</p>
+
+    <h4>Variables</h4>
+    <ul class="list">
+      <li><strong>O</strong>: an opaque cube located at the origin of the world coordinate system.</li>
+      <li><strong>C</strong>: a perspective camera.</li>
+      <li><strong>L<sub>i</sub></strong>: different intensities of directional lights in the scene.</li>
+      <li><strong>&theta;<sub>i</sub></strong>: the angle of rotation of the camera around the object's center.</li>
+      <li><strong>A(&theta;<sub>i</sub>)</strong>: the projected area of the object on the screen when the camera rotates by angle &theta;<sub>i</sub>.</li>
+      <li><strong>&epsilon;</strong>: a small threshold.</li>
+      <li><strong>&Delta;&theta;</strong>: a small angle, such as 5&deg;.</li>
+      <li><strong>B(L<sub>i</sub>)</strong>: the reflected brightness of the object under light intensity L<sub>i</sub>.</li>
+      <li><strong>&tau;</strong>: a very small positive number to prevent division by zero.</li>
+      <li><strong>diff</strong>: the percentage difference between the follow-up output and the source output.</li>
+    </ul>
+
+    <h4>Assumptions</h4>
+    <ul class="list">
+      <li>The camera has valid near and far clipping planes, and object O lies entirely within this range.</li>
+      <li>No other object obscures O.</li>
+      <li>Unless explicitly changed, all scene parameters remain unchanged.</li>
+      <li>The camera is oriented toward the object.</li>
+    </ul>
+
+    <h4>Definition</h4>
+    <p>
+      If camera <strong>C</strong> rotates in the horizontal plane around the center of object <strong>O</strong>
+      with a fixed radius <strong>r</strong> from angle <strong>&theta;<sub>1</sub></strong> to
+      <strong>&theta;<sub>2</sub></strong>, and
+      |&theta;<sub>2</sub> - &theta;<sub>1</sub>| &le; &Delta;&theta;,
+      then object <strong>O</strong> should be visible in both rendered frames, and the projected area should remain stable.
+    </p>
+
+    <div class="formula">
+diff = |A(&theta;<sub>2</sub>) - A(&theta;<sub>1</sub>)| / max(A(&theta;<sub>1</sub>), &tau;) &le; &epsilon;
+    </div>
+
+    <p>
+      This means that under a small-angle camera rotation, the projected area of the object should not suddenly and drastically increase or decrease.
+    </p>
+  </div>
+
+  <!-- MR2 -->
+  <div id="mr2-modal" class="mr-modal">
+    <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+    <h3>MR2: Relationship Between Light Intensity and Reflected Brightness</h3>
+    <p><strong>Domain:</strong> Unity real-time rendering</p>
+
+    <h4>Variables</h4>
+    <ul class="list">
+      <li><strong>O</strong>: an opaque cube located at the origin of the world coordinate system.</li>
+      <li><strong>L<sub>1</sub>, L<sub>2</sub></strong>: two directional light intensities.</li>
+      <li><strong>B(L<sub>i</sub>)</strong>: reflected brightness of the object when the light intensity is L<sub>i</sub>.</li>
+    </ul>
+
+    <h4>Assumptions</h4>
+    <ul class="list">
+      <li>The object remains visible.</li>
+      <li>No other scene parameter is changed except the directional light intensity.</li>
+    </ul>
+
+    <h4>Definition</h4>
+    <p>
+      If the intensity of the directional light changes from <strong>L<sub>1</sub></strong> to
+      <strong>L<sub>2</sub></strong>, then the reflected brightness of the object should change monotonically with light intensity.
+    </p>
+
+    <div class="formula">
+      if L<sub>2</sub> &gt; L<sub>1</sub>, then B(L<sub>2</sub>) &ge; B(L<sub>1</sub>)
+      if L<sub>2</sub> &lt; L<sub>1</sub>, then B(L<sub>2</sub>) &le; B(L<sub>1</sub>)
+    </div>
+
+    <p>
+      This means that when the scene becomes brighter or darker, the reflected brightness of the object should increase or decrease accordingly.
+    </p>
+  </div>
+
+  <!-- MR3 -->
+  <div id="mr3-modal" class="mr-modal">
+    <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+    <h3>MR3: Relationship Between Camera–Object Distance and Projected Area</h3>
+    <p><strong>Domain:</strong> Perspective projection and depth clipping in Unity</p>
+
+    <h4>Variables</h4>
+    <ul class="list">
+      <li><strong>O</strong>: an opaque cube located at the origin of the world coordinate system.</li>
+      <li><strong>C</strong>: a perspective camera.</li>
+      <li><strong>d<sub>i</sub></strong>: the distance between the camera and the object.</li>
+      <li><strong>A(d<sub>i</sub>)</strong>: the projected area of the object on the camera screen at distance d<sub>i</sub>.</li>
+      <li><strong>I(d<sub>i</sub>)</strong>: whether the object is visible at distance d<sub>i</sub>.</li>
+      <li><strong>&Delta;d</strong>: a short distance, such as 10 cm.</li>
+      <li><strong>&epsilon;</strong>: a small threshold.</li>
+      <li><strong>&tau;</strong>: a very small positive number to prevent division by zero.</li>
+    </ul>
+
+    <h4>Assumptions</h4>
+    <ul class="list">
+      <li>The object lies within the visible depth range unless explicitly moved outside.</li>
+      <li>No other object obscures O.</li>
+      <li>All other scene parameters remain unchanged.</li>
+      <li>The camera is oriented toward the object.</li>
+    </ul>
+
+    <h4>Definition</h4>
+    <p>
+      If the camera translates along its line of sight so that the camera–object distance changes
+      from <strong>d<sub>1</sub></strong> to <strong>d<sub>2</sub></strong>, and
+      |d<sub>2</sub> - d<sub>1</sub>| &le; &Delta;d, then the projected area of the object should vary consistently with perspective projection.
+    </p>
+
+    <div class="formula">
+if d<sub>2</sub> &gt; d<sub>1</sub>, then A(d<sub>2</sub>) &le; A(d<sub>1</sub>)
+if d<sub>2</sub> &lt; d<sub>1</sub>, then A(d<sub>2</sub>) &ge; A(d<sub>1</sub>)
+    </div>
+
+    <p>
+      This indicates that the projected area decreases as the camera moves farther away and increases as the camera moves closer.
+    </p>
+  </div>
+
+  <!-- MR4 -->
+  <div id="mr4-modal" class="mr-modal">
+    <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+    <h3>MR4: Visibility Inside and Outside the Clipping Boundary</h3>
+    <p><strong>Domain:</strong> Perspective projection and depth clipping in Unity</p>
+
+    <h4>Variables</h4>
+    <ul class="list">
+      <li><strong>O</strong>: an opaque cube located at the origin of the world coordinate system.</li>
+      <li><strong>C</strong>: a perspective camera.</li>
+      <li><strong>d<sub>1</sub></strong>: distance at which the object is completely inside the view frustum.</li>
+      <li><strong>d<sub>2</sub></strong>: distance at which the object is completely outside the view frustum.</li>
+      <li><strong>I(d<sub>i</sub>)</strong>: whether the object is visible at distance d<sub>i</sub>.</li>
+      <li><strong>near</strong>, <strong>far</strong>: clipping boundaries of the camera.</li>
+    </ul>
+
+    <h4>Definition</h4>
+    <p>
+      If the camera–object distance is changed so that at <strong>d<sub>1</sub></strong> the object is fully within the view frustum,
+      and at <strong>d<sub>2</sub></strong> the object is completely outside the frustum
+      (d<sub>2</sub> &gt; far or d<sub>2</sub> &lt; near),
+      then the clipping behavior should be consistent.
+    </p>
+
+    <div class="formula">
+At d<sub>1</sub>: I(d<sub>1</sub>) = True
+At d<sub>2</sub>: I(d<sub>2</sub>) = False
+    </div>
+
+    <p>
+      This means the object must remain visible before crossing the clipping boundary, and should disappear completely once it is outside the valid range.
+    </p>
+  </div>
+
+  <!-- MR5 -->
+  <div id="mr5-modal" class="mr-modal">
+    <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+    <h3>MR5: Translational Invariance of a Single Sphere in Free Fall</h3>
+    <p><strong>Domain:</strong> Unity 3D Physics System</p>
+
+    <h4>Variables</h4>
+    <ul class="list">
+      <li><strong>Offset</strong>: a spatial translation applied to the scene.</li>
+      <li><strong>p<sub>A</sub></strong>: initial position of sphere A.</li>
+      <li><strong>p<sub>B</sub></strong>: initial position of sphere B.</li>
+      <li><strong>f<sub>A</sub></strong>: final position of sphere A.</li>
+      <li><strong>f<sub>B</sub></strong>: final position of sphere B.</li>
+      <li><strong>dis</strong>: the distance between the source output and the follow-up output.</li>
+      <li><strong>&epsilon;</strong>: a small threshold.</li>
+    </ul>
+
+    <h4>Assumptions</h4>
+    <ul class="list">
+      <li>The two spheres undergo exactly the same physical simulation process.</li>
+      <li>Relevant simulation parameters, such as simulation time, are identical.</li>
+    </ul>
+
+    <h4>Definition</h4>
+    <p>
+      If in the initial state, the positions of spheres A and B satisfy
+      <strong>p<sub>B</sub> = p<sub>A</sub> + Offset</strong>,
+      and the same physical simulation process is executed,
+      then after simulation the relative motion outcomes should remain the same.
+    </p>
+
+    <div class="formula">
+dis = |f<sub>B</sub> - Offset - f<sub>A</sub>| &lt; &epsilon;
+    </div>
+
+    <p>
+      This means that translating one sphere by a global offset should not change its local physical behavior relative to the original setup.
+    </p>
+  </div>
+  <!-- MR-AI1 -->
+<div id="mr6-modal" class="mr-modal">
+  <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+
+  <h3>MR6: Global Translation Invariance of Navigation Trajectories</h3>
+  <p><strong>Domain:</strong> Unity AI Navigation</p>
+
+  <h4>Purpose</h4>
+  <p>
+    This MR evaluates whether Unity's AI navigation system behaves consistently when the
+    entire navigation scene is translated in world space. If two scenes differ only by a
+    uniform spatial offset, their local geometric relationships remain unchanged, so the
+    navigation task should be equivalent.
+  </p>
+
+  <h4>Variables</h4>
+  <ul class="list">
+    <li><strong>A</strong>: a <code>NavMeshAgent</code>.</li>
+    <li><strong>S</strong>: the start point of the navigation task.</li>
+    <li><strong>E</strong>: the end point or goal of the navigation task.</li>
+    <li><strong>Offset</strong>: a spatial translation applied to the x, y, and z coordinates of all scene objects.</li>
+    <li><strong>P<sub>s</sub> = {p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>n</sub>}</strong>: the sampled trajectory of the agent in the source scene.</li>
+    <li><strong>P<sub>f</sub> = {q<sub>1</sub>, q<sub>2</sub>, ..., q<sub>n</sub>}</strong>: the sampled trajectory of the agent in the follow-up scene.</li>
+    <li><strong>L(P)</strong>: the total path length of trajectory P.</li>
+    <li><strong>&epsilon;<sub>p</sub></strong>: a small position tolerance for comparing corresponding trajectory samples.</li>
+    <li><strong>&epsilon;<sub>L</sub></strong>: a small tolerance for comparing path length.</li>
+  </ul>
+
+  <h4>Assumptions</h4>
+  <ul class="list">
+    <li>The source and follow-up scenes have the same local layout of walkable surfaces, obstacles, start point, and end point.</li>
+    <li>The <code>NavMeshSurface</code> is correctly built before navigation begins.</li>
+    <li>The <code>NavMeshAgent</code> parameters, such as radius, speed, acceleration, angular speed, and stopping distance, remain unchanged.</li>
+    <li>Unless explicitly specified, all other scene parameters remain unchanged.</li>
+    <li>The agent is initially placed on a valid walkable region of the navigation mesh.</li>
+  </ul>
+
+  <h4>Definition</h4>
+  <p>
+    If the follow-up scene is obtained by translating every object in the source scene by
+    <strong>Offset</strong>, while preserving the relative positions of the start point,
+    goal point, walkable surfaces, and obstacles, then the navigation trajectory should
+    remain locally consistent after compensating for the offset.
+  </p>
+
+  <div class="formula">
+For corresponding sampled positions p<sub>i</sub> ∈ P<sub>s</sub> and q<sub>i</sub> ∈ P<sub>f</sub>:
+
+| p<sub>i</sub> - (q<sub>i</sub> - Offset) | ≤ &epsilon;<sub>p</sub>
+
+Path length consistency:
+
+| L(P<sub>s</sub>) - L(P<sub>f</sub>) | ≤ &epsilon;<sub>L</sub>
+  </div>
+
+  <h4>Interpretation</h4>
+  <p>
+    The navigation result should depend on the local geometry of the environment rather
+    than its absolute position in world space. If the endpoint is reachable in the source
+    scene, it should also remain reachable in the translated follow-up scene.
+  </p>
+
+  <p>
+    A violation of this MR may indicate inconsistent NavMesh construction, path planning
+    behavior, or numerical instability under large world coordinates.
+  </p>
+</div>
+
+
+<!-- MR-AI2 -->
+<div id="mr7-modal" class="mr-modal">
+  <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+
+  <h3>MR7: Optimal Path Adoption When Task Becomes Simpler</h3>
+  <p><strong>Domain:</strong> Unity AI Navigation</p>
+
+  <h4>Purpose</h4>
+  <p>
+    This MR evaluates whether the navigation system can correctly identify and adopt a
+    better path when the task becomes easier. In particular, when an obstacle blocking a
+    shorter route is removed, the agent should still reach the goal and should not produce
+    a worse path.
+  </p>
+
+  <h4>Variables</h4>
+  <ul class="list">
+    <li><strong>A</strong>: a <code>NavMeshAgent</code>.</li>
+    <li><strong>S</strong>: the start point of the navigation task.</li>
+    <li><strong>E</strong>: the end point or goal of the navigation task.</li>
+    <li><strong>O</strong>: a dynamic obstacle that can block or unblock a shorter route.</li>
+    <li><strong>P<sub>s</sub></strong>: the trajectory in the source execution.</li>
+    <li><strong>P<sub>f</sub></strong>: the trajectory in the follow-up execution.</li>
+    <li><strong>L(P)</strong>: the total path length of trajectory P.</li>
+    <li><strong>&epsilon;<sub>L</sub></strong>: a small tolerance for path-length comparison.</li>
+    <li><strong>&epsilon;<sub>I</sub></strong>: a minimum improvement margin used to determine whether a shorter route is meaningfully shorter.</li>
+  </ul>
+
+  <h4>Assumptions</h4>
+  <ul class="list">
+    <li>The <code>NavMeshSurface</code> is correctly built before navigation begins.</li>
+    <li>The <code>NavMeshAgent</code> parameters remain unchanged between source and follow-up executions.</li>
+    <li>All scene parameters remain unchanged except the removal of obstacle O.</li>
+    <li>The agent starts from a valid walkable region and the goal remains reachable.</li>
+  </ul>
+
+  <h4>Definition</h4>
+  <p>
+    If in the source execution a dynamic obstacle <strong>O</strong> blocks a shorter route
+    between <strong>S</strong> and <strong>E</strong>, forcing the agent to take a longer
+    path, and in the follow-up execution the obstacle is removed while all other conditions
+    remain unchanged, then the follow-up path should not be worse.
+  </p>
+
+  <div class="formula">
+Path should not become worse:
+
+L(P<sub>f</sub>) ≤ L(P<sub>s</sub>) + &epsilon;<sub>L</sub>
+
+If a significantly better path exists:
+
+L(P<sub>f</sub>) &lt; L(P<sub>s</sub>) - &epsilon;<sub>I</sub>
+  </div>
+
+  <h4>Interpretation</h4>
+  <p>
+    When the navigation environment becomes simpler, the agent should still be able to
+    reach the goal and should be able to use the improved route. If the path remains too
+    long, becomes worse, or the agent fails to re-plan correctly, this may indicate a
+    problem with NavMesh updating, path re-planning, or dynamic obstacle handling.
+  </p>
+</div>
+  <!-- HMR1 -->
+  <div id="hmr1-modal" class="mr-modal">
+    <button class="mr-close" onclick="forceCloseMRModal()">&times;</button>
+    <h3>HMR1: Global Translation Invariance in Complex Scenes</h3>
+    <p><strong>Domain:</strong> Unity 3D Physics System</p>
+
+    <h4>Variables</h4>
+    <ul class="list">
+      <li><strong>Offset</strong>: a spatial translation applied to the scene.</li>
+      <li><strong>i</strong>: index of each sphere in the scene.</li>
+      <li><strong>A<sub>i</sub></strong>: the set of spheres in the source scene.</li>
+      <li><strong>B<sub>i</sub></strong>: the set of spheres in the translated scene.</li>
+      <li><strong>p<sup>A</sup><sub>i</sub></strong>: initial coordinates of sphere i in the source scene.</li>
+      <li><strong>p<sup>B</sup><sub>i</sub></strong>: initial coordinates of sphere i in the follow-up scene.</li>
+      <li><strong>f<sup>A</sup><sub>i</sub></strong>: final coordinates of sphere i in the source scene.</li>
+      <li><strong>f<sup>B</sup><sub>i</sub></strong>: final coordinates of sphere i in the follow-up scene.</li>
+      <li><strong>dis<sub>i</sub></strong>: the distance between the two corresponding outputs.</li>
+      <li><strong>&epsilon;</strong>: a small threshold.</li>
+    </ul>
+
+    <h4>Assumptions</h4>
+    <ul class="list">
+      <li>All objects in the two scenes have identical geometric and physical properties.</li>
+      <li>Initial conditions are identical except for a global spatial translation.</li>
+      <li>The same physics simulation process is performed in both scenes.</li>
+    </ul>
+
+    <h4>Definition</h4>
+    <p>
+      This is a <strong>Hypothesized Metamorphic Relation (HMR)</strong>. It extends the free-fall translation idea to more complex scenes with ground, obstacles, and multiple colliding spheres.
+      If for each sphere the initial positions satisfy
+      <strong>p<sup>B</sup><sub>i</sub> = p<sup>A</sup><sub>i</sub> + Offset</strong>,
+      then the final positions should remain locally consistent after simulation.
+    </p>
+
+    <div class="formula">
+dis<sub>i</sub> = |f<sup>B</sup><sub>i</sub> - Offset - f<sup>A</sup><sub>i</sub>| &lt; &epsilon;
+    </div>
+
+    <p>
+      This means that even in complex collision scenarios, corresponding spheres in the two globally translated scenes are expected to maintain consistent local trajectories and final positions.
+    </p>
+  </div>
+</div>
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <div class="eyebrow">Open Educational Resource</div>
+      <h1>Metamorphic Testing for Virtual Production Software</h1>
+      <p class="subtitle">
+        This website introduces how Metamorphic Testing (MT) can be applied to test Virtual Production (VP) Software. It explains the basic concepts, motivations, testing workflow, and common Metamorphic Relations used for testing rendering systems and virtual production pipelines.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#concepts">Start Reading</a>
+        <a class="btn btn-secondary" href="#mr">View MR Library</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="container">
+    <h2 class="section-title">Website Introduction</h2>
+    <p class="section-desc">
+      This website is designed as a simple Open Educational Resource (OER) explaining how Metamorphic Testing can be used to test Virtual Production Software systems.
+    </p>
+
+    <div class="grid">
+
+      <div class="card span-4">
+        <h3>Purpose</h3>
+        <p class="muted">
+          To explain the idea of metamorphic testing and demonstrate how it can help test complex systems where expected outputs are difficult to determine.
+        </p>
+      </div>
+
+      <div class="card span-4">
+        <h3>Target Audience</h3>
+        <p class="muted">
+          Students, researchers, and developers interested in software testing, Oracle Problem, game engines, and virtual production technologies.
+        </p>
+      </div>
+
+      <div class="card span-4">
+        <h3>Content Scope</h3>
+        <p class="muted">
+          The page covers basic concepts, motivation, testing processes, metamorphic relations, and related research references.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="author">
+  <div class="container">
+    <h2 class="section-title">Author</h2>
+
+    <div class="card">
+      <div class="two-col">
+
+        <div>
+          <h3>Author Information</h3>
+          <p>
+            Name: Ge Zhang<br>
+            Programme: Computer Science with Artificial intelligent<br>
+            Topic: Metamorphic Testing for Virtual Production Software
+            Email: scygz4@nottingham.edu.cn or 1410106186@qq.com
+          </p>
+
+          <!-- <p class="small">
+            Example:<br>
+            Name: Your Name<br>
+            Programme: Computer Science<br>
+            Topic: Metamorphic Testing for Virtual Production Software
+          </p> -->
+        </div>
+
+        <div>
+          <h3>Project Description</h3>
+          <p class="muted">
+            This website serves as a simple academic webpage or course project demonstrating the application of metamorphic testing to complex rendering systems.
+          </p>
+
+          <div class="tag-row">
+            <span class="tag">Software Testing</span>
+            <span class="tag">Metamorphic Testing</span>
+            <span class="tag">Virtual Production</span>
+            <span class="tag">Oracle Problem</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="concepts">
+  <div class="container">
+
+    <h2 class="section-title">Basic Concepts</h2>
+
+    <div class="grid">
+
+      <div class="card span-6">
+    <h3>Oracle Problem</h3>
+    <p>
+      The test oracle problem refers to the difficulty of determining whether the output 
+      of a program is correct for a given input. This problem is common in complex systems 
+      such as rendering engines, simulations, and machine learning systems, where no 
+      precise expected output is available [3,5].
+    </p>
+
+
+    <div class="formula">
+      Input x
+      → Program P
+      → Output ?
+
+      No reliable oracle available
+      ⇒ Cannot directly verify correctness
+    </div>
+    <div class="mr-box">
+      <strong>Example:</strong><br>
+      Consider a situation where a father asks his son whether he has completed his homework. 
+      The son answers “yes,” but the father has no direct way to verify whether the answer is true.
+      This is similar to the oracle problem in software testing: even if a program produces an output, we may not have a reliable way to determine whether the output is correct.
+      Consider a program that computes sin(x). For many input values, it is difficult to determine the exact correct result due to floating-point precision and complexity. 
+      Therefore, it is hard to verify correctness using a traditional oracle.
+    </div>
+  </div>
+    <div class="card span-6">
+  <h3>Metamorphic Testing</h3>
+  <p>
+    Metamorphic Testing (MT) is a software testing technique designed to address the 
+    <strong>test oracle problem</strong>, where the correct output of a program is unknown 
+    or difficult to determine. 
+
+    According to Chen et al., MT verifies program correctness by checking whether 
+    multiple executions of the program, under related inputs, satisfy expected 
+    relationships called <strong>Metamorphic Relations (MRs)</strong> [1,2].
+  </p>
+
+  <div class="formula">
+    Input x
+    → Program P
+    → Output P(x)
+
+    Apply transformation:
+    x' = T(x)
+
+    Input x'
+    → Program P
+    → Output P(x')
+
+    Metamorphic Relation:
+    R(P(x), P(x')) should hold
+  </div>
+  <div class="mr-box">
+  <strong>Example:</strong><br>
+    Consider a program that merges two lists and returns a sorted list.
+
+    Let:
+    L₁ = [3, 1]  
+    L₂ = [4, 2]
+
+    The program outputs:
+    P(L₁, L₂) = [1, 2, 3, 4]
+
+    Now swap the input lists:
+    P(L₂, L₁)
+
+    The metamorphic relation is:
+    P(L₁, L₂) = P(L₂, L₁)
+
+    If the outputs are different, then the program may contain a fault.
+  </div>
+</div>
+
+
+<div class="card span-6">
+  <h3>Metamorphic Exploration</h3>
+  <p>
+    Metamorphic Exploration (ME) is an extension of Metamorphic Testing (MT) 
+    that focuses on exploring system behavior rather than solely detecting faults [4]. 
+    By applying multiple transformations and analyzing output patterns, ME enables 
+    users to better understand system robustness, boundary conditions, and abnormal behaviors [6]. 
+    In this context, the metamorphic relations are derived from user-formulated assumptions about the system and are therefore referred to as Hypothesized Metamorphic Relations (HMRs) [10].
+  </p>
+
+</div>
+<div class="card span-6">
+  <h3>Virtual Production Software</h3>
+  <p>
+    Virtual Production Software refers to integrated systems used in modern film and 
+    digital content creation, combining real-time rendering, camera tracking, lighting 
+    control, and asset management [9].
+  </p>
+
+  <p>
+    These systems typically involve complex pipelines where multiple components interact, 
+    including scene construction, rendering engines, and asset processing [7,8]. The complexity 
+    and non-deterministic nature of outputs make traditional testing approaches difficult 
+    to apply.
+  </p>
+</div>
+
+      <div class="card span-12">
+        <h3>Key Terminology</h3>
+
+        <ul class="list">
+          <li><strong>Source Test Case</strong> – the original test input.</li>
+          <li><strong>Follow-up Test Case</strong> – a new test generated by transforming the source input.</li>
+          <li><strong>Metamorphic Relation (MR)</strong> – the expected relationship between outputs.</li>
+          <li><strong>Oracle Problem</strong> – the difficulty of determining the correct output.</li>
+        </ul>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="reason">
+  <div class="container">
+
+    <h2 class="section-title">Why Use MT for Virtual Production Software</h2>
+
+    <div class="card">
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <h3>Oracle Problem in VP Software</h3>
+          <p class="muted">
+            Virtual Production software produces visual, spatial, and dynamic outputs, such as rendered images, camera views, lighting effects, and physics interactions. These outputs often do not have a single clearly defined expected result.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Behavioral Consistency in Real-Time Engines</h3>
+          <p class="muted">
+            VP systems rely on real-time engines such as Unity and Unreal Engine, where rendering, camera movement, lighting, and simulation should follow consistent behavioral properties rather than exact output values.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Reduced Dependence on Manual Visual Inspection</h3>
+          <p class="muted">
+            Traditional VP testing often depends on subjective visual inspection. MT provides a more systematic way to check expected relationships between multiple executions.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Detection of Hidden Inconsistencies</h3>
+          <p class="muted">
+            Some issues only appear after transformations such as camera movement, lighting changes, object scaling, or large world-coordinate offsets. MT can reveal these hidden inconsistencies by comparing source and follow-up outputs.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Better Coverage for Diverse VP Scenarios</h3>
+          <p class="muted">
+            VP workflows involve many camera settings, object placements, lighting setups, and scene configurations. MT helps generate meaningful follow-up test cases without requiring a complete oracle for every scene.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="testing">
+  <div class="container">
+
+    <h2 class="section-title">Testing Workflow</h2>
+
+    <div class="grid">
+
+      <div class="card span-8">
+
+        <h3>Basic Testing Steps</h3>
+
+        <ol class="list">
+          <li>Select a test scene.</li>
+          <li>Create a source test case.</li>
+          <li>Define a metamorphic relation.</li>
+          <li>Generate follow-up test cases.</li>
+          <li>Execute the software.</li>
+          <li>Compare outputs.</li>
+        </ol>
+
+      </div>
+
+      <div class="card span-4">
+
+        <h3>Simple Example</h3>
+
+        <div class="formula">
+Scene A
+↓ Render
+Output A
+
+Transform Scene
+↓ Render
+Output B
+
+Check relation between A and B
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="mr">
+  <div class="container">
+    <h2 class="section-title">Metamorphic Relations Library</h2>
+
+    <div class="grid">
+
+      <div class="card span-6" onclick="openMRModal('mr1-modal')">
+        <h3>MR1 Object Visibility and Projected Area Stability Under Small Camera Rotation</h3>
+        <p>Under small horizontal camera rotation, the object should remain visible and its projected area should stay stable.</p>
+      </div>
+
+      <div class="card span-6" onclick="openMRModal('mr2-modal')">
+        <h3>MR2 Relationship Between Light Intensity and Reflected Brightness</h3>
+        <p>Reflected brightness should change monotonically with directional light intensity.</p>
+      </div>
+
+      <div class="card span-6" onclick="openMRModal('mr3-modal')">
+        <h3>MR3 Distance–Projected Area Relation</h3>
+        <p>As the camera moves farther away, the projected area of the object should decrease.</p>
+      </div>
+
+      <div class="card span-6" onclick="openMRModal('mr4-modal')">
+        <h3>MR4 Visibility Inside and Outside the Clipping Boundary</h3>
+        <p>Objects inside the view frustum should be visible, while objects outside should be clipped.</p>
+      </div>
+
+      <div class="card span-6" onclick="openMRModal('mr5-modal')">
+        <h3>MR5 Translational Invariance of a Single Sphere in Free Fall</h3>
+        <p>Applying a spatial offset should not change the relative motion outcome of the sphere.</p>
+      </div>
+      <div class="card span-6" onclick="openMRModal('mr6-modal')">
+        <h3>MR6 Global Translation Invariance of Navigation Trajectories</h3>
+        <p>Navigation trajectories should remain consistent when the entire scene is translated in world space.</p>
+      </div>
+
+    <div class="card span-6" onclick="openMRModal('mr7-modal')">
+      <h3>MR7 Optimal Path Adoption When Task Becomes Simpler</h3>
+      <p>When an obstacle blocking a shorter route is removed, the agent should adopt a path that is not worse.</p>
+    </div>
+      <div class="card span-6" onclick="openMRModal('hmr1-modal')">
+        <h3>HMR1 Global Translation Invariance in Complex Scenes</h3>
+        <p>In complex translated scenes, corresponding spheres should preserve consistent trajectories and final positions in local coordinates.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section id="experiment">
+  <div class="container">
+
+    <h2 class="section-title">Experimental Steps, Code, and Results</h2>
+
+    <div class="card">
+      <h3>Experiment Implementation and Analysis</h3>
+
+      <p class="muted">
+        This section introduces how the experiments were conducted, how the test code was implemented,
+        and what results were obtained from the metamorphic testing process.
+      </p>
+
+      <p class="muted">
+        The detailed page includes the experimental steps, Unity-based test scripts, measurement methods,
+        and result analysis for camera, rendering, physics simulation, and AI navigation experiments.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="Experiment.html">View Experiment Details</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="useful-literature">
+  <div class="container">
+
+    <h2 class="section-title">Useful Literature / Papers</h2>
+
+    <div class="card">
+      <p class="muted">
+        This section collects useful papers, books, technical documents, and online resources
+        related to Metamorphic Testing, Metamorphic Exploration, Virtual Production, Unity,
+        real-time rendering, physics simulation, and AI navigation.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="literature.html">
+          View Literature List
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="references">
+  <div class="container">
+    <h2 class="section-title">References</h2>
+
+    <div class="card">
+      <ol class="reference-list">
+
+        <li>S. Segura, G. Fraser, A. B. Sánchez, and A. Ruiz-Cortés, “A Survey on Metamorphic Testing,” <em>IEEE Transactions on Software Engineering</em>, vol. 42, 2016. <a href="https://doi.org/10.1109/TSE.2016.2532875" target="_blank">https://doi.org/10.1109/TSE.2016.2532875</a></li>
+
+        <li>E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, “The Oracle Problem in Software Testing: A Survey,” <em>IEEE Transactions on Software Engineering</em>, vol. 41, no. 5, pp. 507–525, 2015. <a href="https://doi.org/10.1109/TSE.2014.2372785" target="_blank">https://doi.org/10.1109/TSE.2014.2372785</a></li>
+
+        <li>S. Segura, Z. Q. Zhou, D. Towey, and T. Y. Chen, “Metamorphic Testing: Testing the Untestable,” <em>IEEE Software</em>, vol. 37, no. 3, pp. 46–53, 2020. <a href="https://doi.org/10.1109/MS.2018.2875968" target="_blank">https://doi.org/10.1109/MS.2018.2875968</a></li>
+
+        <li>Z. Q. Zhou, L. Sun, T. Y. Chen, and D. Towey, “Metamorphic Relations for Enhancing System Understanding and Use,” <em>IEEE Transactions on Software Engineering</em>, vol. 46, no. 10, pp. 1120–1154, 2018. <a href="https://doi.org/10.1109/TSE.2018.2876433" target="_blank">https://doi.org/10.1109/TSE.2018.2876433</a></li>
+
+        <li>T. Y. Chen, F.-C. Kuo, H. Liu, P. L. Poon, D. Towey, T. H. Tse, and Z. Q. Zhou, “Metamorphic Testing: A Review of Challenges and Opportunities,” <em>ACM Computing Surveys</em>, vol. 51, no. 1, pp. 4:1–4:27, 2018. <a href="https://doi.org/10.1145/3143561" target="_blank">https://doi.org/10.1145/3143561</a></li>
+
+        <li>X. Lin, M. Simon, N. Niu, J. C. Carver, and D. Rouson, “Exploratory Metamorphic Testing for Scientific Software,” <em>Computing in Science and Engineering</em>, vol. 22, no. 2, pp. 78–87, 2018. <a href="https://doi.org/10.1109/MCSE.2018.2880577" target="_blank">https://doi.org/10.1109/MCSE.2018.2880577</a></li>
+
+        <li>J. Y. Lam et al., “Virtual Production: Global Collaboration and Challenges,” in <em>Proceedings of IEEE COMPSAC 2025</em>, pp. 2380–2386, 2025. <a href="https://doi.org/10.1109/COMPSAC65507.2025.00334" target="_blank">https://doi.org/10.1109/COMPSAC65507.2025.00334</a></li>
+
+        <li>N. Kadner, <em>The Virtual Production Field Guide, Volume 1</em>. Epic Games, 2019. <a href="https://cdn2.unrealengine.com/vp-field-guide-v1-3-01-f0bce45b6319.pdf" target="_blank">PDF</a></li>
+
+        <li>Epic Games, “What is Virtual Production?” 2025. <a href="https://www.unrealengine.com/en-US/explainers/virtual-production/what-is-virtual-production" target="_blank">Link</a></li>
+
+        <li>Z. Q. Zhou, J. Zhu, T. Y. Chen, and D. Towey, “In-place Metamorphic Testing and Exploration,” in <em>Proceedings of the 7th International Workshop on Metamorphic Testing</em>, pp. 1–6, 2023. <a href="https://doi.org/10.1145/3524846.3527334" target="_blank">https://doi.org/10.1145/3524846.3527334</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <p>
+      This work is licensed under 
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">
+        CC BY 4.0
+      </a>.
+      You are free to share and adapt this material with appropriate attribution.
+    </p>
+
+  </div>
+</footer>
+
+</body>
+</html>
